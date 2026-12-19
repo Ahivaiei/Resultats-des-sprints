@@ -27,9 +27,9 @@ body {
   text-align: center;
 }
 
-/* Titre du jeu, en grandes lettres blanches espacées
-   (text-indent compense l'espace ajouté après la dernière lettre,
-   pour que le titre soit bien centré) */
+/* Titre du jeu : blanc doré (accent jaune de la palette).
+   text-indent compense l'espace laissé après la dernière lettre,
+   pour que le bloc soit parfaitement centré. */
 .accueil h1 {
   margin: 0;
   font-size: clamp(3.5rem, 11vw, 8rem);
@@ -37,8 +37,8 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   text-indent: 0.12em;
-  color: #ffffff;
-  text-shadow: 0 4px 14px rgba(10, 50, 80, 0.45);
+  color: #fff3b0;
+  text-shadow: 0 3px 6px rgba(45, 30, 0, 0.55), 0 10px 26px rgba(45, 30, 0, 0.35);
 }
 
 .slogan {
@@ -47,11 +47,11 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.35em;
   text-indent: 0.35em;
-  color: #ffffff;
-  text-shadow: 0 2px 8px rgba(10, 50, 80, 0.5);
+  color: #ffe9a0;
+  text-shadow: 0 2px 8px rgba(45, 30, 0, 0.5);
 }
 
-/* Boutons "Jouer" et "Tutoriel" */
+/* Boutons "Jouer" et "Tutoriel" : or et brun */
 .boutons {
   display: flex;
   justify-content: center;
@@ -63,16 +63,16 @@ body {
   font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: bold;
   font-family: inherit;
-  color: #f08a24;
-  background-color: #fff3dc;
-  border: 3px solid #f3b562;
+  color: #c1761a;
+  background-color: #fff6dc;
+  border: 3px solid #e6b34a;
   border-radius: 50px;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
 
 .bouton:hover {
-  background-color: #f08a24;
+  background-color: #f0a92e;
   color: #ffffff;
 }
 
@@ -113,19 +113,32 @@ body {
 
 /* ---- Mouvements du décor ---- */
 
-/* Nuages : ils traversent le ciel de gauche à droite, sans s'arrêter */
+/* Gros cumulus : dérive lente et discrète à travers le ciel */
 .nuage {
-  animation: derive 100s linear infinite;
+  animation: derive 170s linear infinite;
 }
 
 .nuage-2 {
-  animation-duration: 140s;
-  animation-delay: -60s;
+  animation-duration: 130s;
+  animation-delay: -50s;
 }
 
 .nuage-3 {
-  animation-duration: 80s;
-  animation-delay: -30s;
+  animation-duration: 220s;
+  animation-delay: -90s;
+}
+
+/* Traînées fines en altitude : dérive encore plus lente */
+.cirrus {
+  animation: derive 300s linear infinite;
+}
+
+.cirrus-2 {
+  animation-delay: -120s;
+}
+
+.cirrus-3 {
+  animation-delay: -210s;
 }
 
 @keyframes derive {
@@ -133,7 +146,7 @@ body {
   to   { transform: translateX(1500px); }
 }
 
-/* Mer : les vagues glissent d'avant en arrière */
+/* Vagues : elles glissent d'avant en arrière */
 .vagues {
   animation: va-et-vient 6s ease-in-out infinite alternate;
 }
@@ -143,35 +156,36 @@ body {
   to   { transform: translateX(25px); }
 }
 
-/* Écume : elle monte et descend doucement au bord de la plage */
+/* Écume : elle monte et descend au bord de la plage */
 .ecume {
   animation: ecume 5s ease-in-out infinite alternate;
 }
 
 @keyframes ecume {
   from { transform: translateY(0px); }
-  to   { transform: translateY(8px); }
+  to   { transform: translateY(7px); }
 }
 
-/* Cocotiers : la couronne de feuilles se balance doucement */
+/* Cocotiers : la couronne de palmes se balance doucement dans le vent */
 .couronne {
   transform-origin: 0 0;
   animation: balancement 6s ease-in-out infinite alternate;
 }
 
 .couronne-2 {
-  animation-duration: 7s;
+  animation-duration: 7.5s;
   animation-delay: -3s;
 }
 
 @keyframes balancement {
-  from { transform: rotate(-3deg); }
-  to   { transform: rotate(3deg); }
+  from { transform: rotate(-2.5deg); }
+  to   { transform: rotate(2.5deg); }
 }
 
 /* Si l'utilisateur a demandé à son appareil de réduire les animations */
 @media (prefers-reduced-motion: reduce) {
   .nuage,
+  .cirrus,
   .vagues,
   .ecume,
   .couronne {
