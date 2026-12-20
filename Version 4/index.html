@@ -24,11 +24,20 @@
       --u: max(1vw, 1.7768vh);   /* unité de mesure utilisée partout : 1 % de la largeur de la scène */
     }
 
+    /* Sur un téléphone, la barre du navigateur peut cacher une partie de l'écran.
+       « dvh » est la hauteur réellement visible : la scène tient alors toute entière à l'écran. */
+    @supports (height: 100dvh) {
+      :root { --u: max(1vw, 1.7768dvh); }
+    }
+
     body {
-      overflow: hidden;      /* rien ne dépasse de l'écran */
-      user-select: none;     /* le texte ne peut pas être sélectionné à la souris */
+      overflow: hidden;                              /* rien ne dépasse de l'écran */
+      user-select: none;                             /* le texte ne peut pas être sélectionné */
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;                   /* pas de menu sur un appui long (téléphone) */
+      -webkit-tap-highlight-color: transparent;      /* pas de flash gris quand on touche (téléphone) */
       font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
-      background: #2b86df;   /* bleu du ciel, visible le temps que l'image se charge */
+      background: #2b86df;                           /* bleu du ciel, visible le temps que l'image se charge */
     }
 
     /* ---------- 2. LE DÉCOR ---------- */
@@ -42,6 +51,12 @@
       width: max(100vw, 177.68vh);
       height: max(100vh, 56.28vw);
       background: url("decor-accueil.png") center / 100% 100% no-repeat;
+    }
+    @supports (height: 100dvh) {
+      .scene {
+        width: max(100vw, 177.68dvh);
+        height: max(100dvh, 56.28vw);
+      }
     }
 
     /* ---------- 3. LES BOUTONS ---------- */
@@ -79,9 +94,12 @@
       line-height: 1;
       color: #2a1506;
       cursor: pointer;
+      touch-action: manipulation;      /* le toucher réagit tout de suite, sans délai */
       transition: transform .15s, filter .15s;
     }
-    .bouton:hover  { filter: brightness(1.08); transform: translateY(-.1em); } /* s'éclaircit et se soulève */
+    @media (hover: hover) {
+      .bouton:hover { filter: brightness(1.08); transform: translateY(-.1em); } /* s'éclaircit et se soulève (souris uniquement : pas de survol au doigt) */
+    }
     .bouton:active {                                                                                 /* s'enfonce quand on clique */
       transform: translateY(.15em);
       box-shadow: inset 0 0 0 .05em #4a2a0e, inset 0 .1em 0 rgba(255,255,255,.3), 0 .07em 0 #4a2a0e, 0 .15em .3em rgba(0,0,0,.3);
@@ -105,10 +123,73 @@
       background: linear-gradient(#e6b671, #bb7c36);
       box-shadow: inset 0 0 0 calc(var(--u) * .14) #4a2a0e, 0 0 0 calc(var(--u) * .14) #4a2a0e, 0 calc(var(--u) * .35) calc(var(--u) * .5) rgba(0,0,0,.35);
       cursor: pointer;
+      touch-action: manipulation;                       /* le toucher réagit tout de suite */
       transition: transform .3s;
     }
     .reglages svg { width: 62%; height: 62%; }
-    .reglages:hover { transform: rotate(45deg); }                    /* le rouage tourne au survol */
+    @media (hover: hover) {
+      .reglages:hover { transform: rotate(45deg); }     /* le rouage tourne au survol (souris uniquement) */
+    }
+
+    /* ---------- 5. LE MESSAGE « TOURNE TON TÉLÉPHONE » ---------- */
+
+    /* Invisible en paysage. Dès que l'écran est plus haut que large (portrait),
+       il recouvre tout l'écran pour demander de tourner l'appareil. */
+    .portrait { display: none; }
+
+    @media (orientation: portrait) {
+      .portrait {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--u) * 1.4);
+        padding: calc(var(--u) * 3);
+        text-align: center;
+        background:
+          linear-gradient(rgba(16, 70, 140, .72), rgba(16, 70, 140, .72)),   /* voile bleu : le texte reste lisible */
+          url("decor-accueil.png") center / cover no-repeat #2b86df;
+      }
+      .portrait .tel { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
+      .portrait .titre-portrait {
+        font-size: calc(var(--u) * 3.2);
+        font-weight: 700;
+        line-height: 1.15;
+        color: #fff8e7;
+        --trait: calc(var(--u) * 0.1);
+        text-shadow:
+          calc(var(--trait) * -1) calc(var(--trait) * -1) 0 #4a2a0e,
+          0 calc(var(--trait) * -1) 0 #4a2a0e,
+          var(--trait) calc(var(--trait) * -1) 0 #4a2a0e,
+          calc(var(--trait) * -1) 0 0 #4a2a0e,
+          var(--trait) 0 0 #4a2a0e,
+          calc(var(--trait) * -1) var(--trait) 0 #4a2a0e,
+          0 var(--trait) 0 #4a2a0e,
+          var(--trait) var(--trait) 0 #4a2a0e;
+      }
+      .portrait .suite {
+        font-size: calc(var(--u) * 1.7);
+        font-weight: 700;
+        color: #fff8e7;
+        text-shadow: 0 calc(var(--u) * 0.12) calc(var(--u) * 0.3) rgba(0,0,0,.5);
+      }
+    }
+
+    /* Le téléphone du dessin se tourne tout seul, pour montrer le geste à faire */
+    .tel-corps { transform-origin: 60px 60px; animation: tourne 2.6s ease-in-out infinite; }
+    @keyframes tourne {
+      0%, 30%   { transform: rotate(0deg); }
+      65%, 100% { transform: rotate(90deg); }
+    }
+
+    /* Si l'utilisateur a demandé à son appareil de réduire les animations */
+    @media (prefers-reduced-motion: reduce) {
+      .tel-corps { animation: none; }
+      .bouton, .reglages { transition: none; }
+    }
   </style>
 </head>
 <body>
