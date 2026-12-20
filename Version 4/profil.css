@@ -1,0 +1,280 @@
+/* ============================================================
+   PK ZERO — Choix du profil
+   Même style que l'écran d'accueil (index.html) : police, planches
+   en bois, décor fait d'une image, unité de mesure.
+   Le fichier est découpé en 5 parties :
+   1. Règles générales
+   2. Le décor   (l'image, qui remplit l'écran)
+   3. Le titre
+   4. Les 3 cartes « profil »
+   5. Le bouton « Continuer » et le message « tourne ton téléphone »
+   ============================================================ */
+
+/* ---------- 1. RÈGLES GÉNÉRALES ---------- */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+:root {
+  --u: max(1vw, 1.7768vh);   /* unité de mesure utilisée partout : 1 % de la largeur de la scène */
+}
+
+/* Sur un téléphone, la barre du navigateur peut cacher une partie de l'écran.
+   « dvh » est la hauteur réellement visible : la scène tient alors toute entière à l'écran. */
+@supports (height: 100dvh) {
+  :root { --u: max(1vw, 1.7768dvh); }
+}
+
+body {
+  overflow: hidden;                              /* rien ne dépasse de l'écran */
+  user-select: none;                             /* le texte ne peut pas être sélectionné */
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;                   /* pas de menu sur un appui long (téléphone) */
+  -webkit-tap-highlight-color: transparent;      /* pas de flash gris quand on touche (téléphone) */
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
+  background: #2b86df;                           /* bleu du ciel, visible le temps que l'image se charge */
+}
+
+/* ---------- 2. LE DÉCOR ---------- */
+
+/* La scène a exactement le format de l'image (1672 x 941) et recouvre tout l'écran.
+   Si l'écran n'a pas le même format, les bords de l'image sont légèrement rognés. */
+.scene {
+  position: fixed;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);   /* centrée sur l'écran */
+  width: max(100vw, 177.68vh);
+  height: max(100vh, 56.28vw);
+  background: url("decor-profil.png") center / 100% 100% no-repeat;
+}
+@supports (height: 100dvh) {
+  .scene {
+    width: max(100vw, 177.68dvh);
+    height: max(100dvh, 56.28vw);
+  }
+}
+
+/* ---------- 3. LE TITRE ---------- */
+
+/* En haut, dans le ciel. Il est placé assez bas pour rester visible sur un téléphone,
+   où le haut de l'image est rogné. */
+.titre {
+  position: absolute;
+  left: 0; right: 0;
+  top: 14.2%;
+  text-align: center;
+  font-size: calc(var(--u) * 4.6);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff8e7;
+  --trait: calc(var(--u) * 0.12);
+  text-shadow:
+    calc(var(--trait) * -1) calc(var(--trait) * -1) 0 #4a2a0e,   /* contour foncé, pour rester lisible sur le ciel */
+    0 calc(var(--trait) * -1) 0 #4a2a0e,
+    var(--trait) calc(var(--trait) * -1) 0 #4a2a0e,
+    calc(var(--trait) * -1) 0 0 #4a2a0e,
+    var(--trait) 0 0 #4a2a0e,
+    calc(var(--trait) * -1) var(--trait) 0 #4a2a0e,
+    0 var(--trait) 0 #4a2a0e,
+    var(--trait) var(--trait) 0 #4a2a0e,
+    calc(var(--u) * 0.12) calc(var(--u) * 0.3) calc(var(--u) * 0.2) rgba(0,0,0,.35);   /* ombre portée */
+}
+
+/* ---------- 4. LES 3 CARTES ---------- */
+
+.profils {
+  position: absolute;
+  left: 50%;
+  top: 28.6%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(var(--u) * 3.5);
+}
+
+/* La « case à cocher » qui retient le profil choisi. Elle est invisible,
+   mais c'est elle qui sait quelle carte a été touchée. */
+.choix {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Aspect « planche en bois » : exactement celui des boutons de l'accueil */
+.planche {
+  display: inline-block;
+  background:
+    repeating-linear-gradient(178deg, rgba(255,255,255,0) 0 14px, rgba(90,45,10,.10) 14px 17px), /* veinures du bois */
+    linear-gradient(#e6b671, #cf9349 55%, #bb7c36);
+  border: .12em solid #f3dcae;                 /* bord clair */
+  outline: .05em solid #4a2a0e;                /* trait foncé autour */
+  box-shadow: inset 0 0 0 .05em #4a2a0e,       /* trait foncé à l'intérieur */
+              inset 0 .1em 0 rgba(255,255,255,.3),
+              0 .22em 0 #4a2a0e,               /* épaisseur de la planche */
+              0 .4em .6em rgba(0,0,0,.35);     /* ombre portée */
+  border-radius: .45em .75em .5em .8em / .8em .5em .7em .45em; /* bords irréguliers, comme du bois coupé */
+}
+
+/* Une carte = un dessin + le nom du profil, sur une planche en bois.
+   Les bordures de la planche sont proportionnelles à la police de la carte,
+   d'où cette grande police de référence. */
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.6);
+  width: calc(var(--u) * 21);
+  height: calc(var(--u) * 19.4);
+  font-size: calc(var(--u) * 6.2);
+  cursor: pointer;
+  touch-action: manipulation;      /* le toucher réagit tout de suite, sans délai */
+  transition: transform .15s, filter .15s, box-shadow .15s;
+}
+.carte .icone { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
+.carte .nom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--u) * 6.3);
+  font-size: calc(var(--u) * 2.75);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: #2a1506;
+}
+
+/* Carte choisie : elle se soulève, grossit un peu, sa bordure devient blanche
+   et une fleur d'hibiscus apparaît dans son coin, comme une coche. */
+.choix:checked + .carte {
+  transform: translateY(calc(var(--u) * -0.8)) scale(1.06);
+  filter: brightness(1.1) saturate(1.15);
+  border-color: #ffffff;
+  box-shadow: inset 0 0 0 .05em #4a2a0e,
+              inset 0 .1em 0 rgba(255,255,255,.45),
+              0 .3em 0 #4a2a0e,                        /* la planche semble plus épaisse : elle est soulevée */
+              0 .55em .7em rgba(0,0,0,.4),
+              0 0 0 .05em #fff8e7,
+              0 0 .5em .1em rgba(255,243,214,.9);      /* halo clair autour */
+}
+.coche {
+  position: absolute;
+  top: calc(var(--u) * -1.7);
+  right: calc(var(--u) * -1.7);
+  width: calc(var(--u) * 5.2);
+  height: calc(var(--u) * 5.2);
+  opacity: 0;
+  transform: scale(.2) rotate(-40deg);
+  transition: transform .2s, opacity .2s;
+  filter: drop-shadow(0 .1em .1em rgba(0,0,0,.35));
+  pointer-events: none;
+}
+.choix:checked + .carte .coche { opacity: 1; transform: scale(1) rotate(0deg); }
+
+/* Au clavier : la carte qui a le focus est entourée de pointillés blancs */
+.choix:focus-visible + .carte { outline: .1em dashed #ffffff; outline-offset: .2em; }
+
+/* À la souris uniquement (pas de survol au doigt) : la carte s'éclaircit et se soulève */
+@media (hover: hover) {
+  .carte:hover { filter: brightness(1.08); transform: translateY(-.1em); }
+}
+.carte:active { transform: translateY(calc(var(--u) * 0.25)); }   /* s'enfonce quand on appuie */
+
+/* ---------- 5. LE BOUTON « CONTINUER » ---------- */
+
+/* Centré sous les cartes. Il ne mène encore nulle part. */
+.bas {
+  position: absolute;
+  left: 0; right: 0;
+  top: 65%;
+  display: flex;
+  justify-content: center;
+}
+
+.bouton {
+  position: relative;
+  padding: .05em 1.1em .08em;   /* un peu plus large que sur l'accueil : le mot « Continuer » est plus long */
+  font-family: inherit;
+  font-size: calc(var(--u) * 4.4);
+  font-weight: 700;
+  line-height: 1;
+  color: #2a1506;
+  cursor: pointer;
+  touch-action: manipulation;      /* le toucher réagit tout de suite, sans délai */
+  transition: transform .15s, filter .15s;
+}
+@media (hover: hover) {
+  .bouton:hover { filter: brightness(1.08); transform: translateY(-.1em); } /* s'éclaircit et se soulève */
+}
+.bouton:active {                                                                                 /* s'enfonce quand on clique */
+  transform: translateY(.15em);
+  box-shadow: inset 0 0 0 .05em #4a2a0e, inset 0 .1em 0 rgba(255,255,255,.3), 0 .07em 0 #4a2a0e, 0 .15em .3em rgba(0,0,0,.3);
+}
+.bouton:focus-visible { outline: .1em dashed #ffffff; outline-offset: .2em; }
+
+/* la petite déco (feuilles + fleur) dans le coin du bouton */
+.deco { position: absolute; width: 1.4em; height: 1.4em; pointer-events: none; }
+.bouquet-gauche { left: -.5em; bottom: -.7em; }
+.bouquet-droite { right: -.5em; bottom: -.7em; transform: scaleX(-1); }
+
+/* ---------- LE MESSAGE « TOURNE TON TÉLÉPHONE » ---------- */
+
+/* Invisible en paysage. Dès que l'écran est plus haut que large (portrait),
+   il recouvre tout l'écran pour demander de tourner l'appareil. */
+.portrait { display: none; }
+
+@media (orientation: portrait) {
+  .portrait {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--u) * 1.4);
+    padding: calc(var(--u) * 3);
+    text-align: center;
+    background:
+      linear-gradient(rgba(16, 70, 140, .72), rgba(16, 70, 140, .72)),   /* voile bleu : le texte reste lisible */
+      url("decor-profil.png") center / cover no-repeat #2b86df;
+  }
+  .portrait .tel { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
+  .portrait .titre-portrait {
+    font-size: calc(var(--u) * 3.2);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff8e7;
+    --trait: calc(var(--u) * 0.1);
+    text-shadow:
+      calc(var(--trait) * -1) calc(var(--trait) * -1) 0 #4a2a0e,
+      0 calc(var(--trait) * -1) 0 #4a2a0e,
+      var(--trait) calc(var(--trait) * -1) 0 #4a2a0e,
+      calc(var(--trait) * -1) 0 0 #4a2a0e,
+      var(--trait) 0 0 #4a2a0e,
+      calc(var(--trait) * -1) var(--trait) 0 #4a2a0e,
+      0 var(--trait) 0 #4a2a0e,
+      var(--trait) var(--trait) 0 #4a2a0e;
+  }
+  .portrait .suite {
+    font-size: calc(var(--u) * 1.7);
+    font-weight: 700;
+    color: #fff8e7;
+    text-shadow: 0 calc(var(--u) * 0.12) calc(var(--u) * 0.3) rgba(0,0,0,.5);
+  }
+}
+
+/* Le téléphone du dessin se tourne tout seul, pour montrer le geste à faire */
+.tel-corps { transform-origin: 60px 60px; animation: tourne 2.6s ease-in-out infinite; }
+@keyframes tourne {
+  0%, 30%   { transform: rotate(0deg); }
+  65%, 100% { transform: rotate(90deg); }
+}
+
+/* Si l'utilisateur a demandé à son appareil de réduire les animations */
+@media (prefers-reduced-motion: reduce) {
+  .tel-corps { animation: none; }
+  .carte, .coche, .bouton { transition: none; }
+}
