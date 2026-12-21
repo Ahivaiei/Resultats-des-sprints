@@ -17,13 +17,13 @@
 html, body { height: 100%; }
 
 :root {
-  --u: max(1vw, 1.7768vh);   /* unité de mesure utilisée partout : 1 % de la largeur de la scène */
+  --u: min(1vw, 2vh);   /* unité de mesure utilisée partout : 1 % de la largeur de la scène */
 }
 
 /* Sur un téléphone, la barre du navigateur peut cacher une partie de l'écran.
    « dvh » est la hauteur réellement visible : la scène tient alors toute entière à l'écran. */
 @supports (height: 100dvh) {
-  :root { --u: max(1vw, 1.7768dvh); }
+  :root { --u: min(1vw, 2dvh); }
 }
 
 body {
@@ -38,21 +38,18 @@ body {
 
 /* ---------- 2. LE DÉCOR ---------- */
 
-/* La scène a exactement le format de l'image (1672 x 941) et recouvre tout l'écran.
-   Si l'écran n'a pas le même format, les bords de l'image sont légèrement rognés. */
+/* Seul le decor peut etre recadre. Les commandes restent visibles. */
 .scene {
   position: fixed;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);   /* centrée sur l'écran */
-  width: max(100vw, 177.68vh);
-  height: max(100vh, 56.28vw);
-  background: url("decor-profil.png") center / 100% 100% no-repeat;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: url("decor-profil.png") center / cover no-repeat;
 }
-@supports (height: 100dvh) {
-  .scene {
-    width: max(100vw, 177.68dvh);
-    height: max(100dvh, 56.28vw);
-  }
+@media (orientation: landscape) {
+  .scene { --u: min(1vw, 1.78vh); --u: min(1vw, 1.78dvh); }
+  .scene .bouton { min-height: 44px; }
+  .scene .carte, .scene .bouton { touch-action: manipulation; }
 }
 
 /* ---------- 3. LE TITRE ---------- */
@@ -226,6 +223,8 @@ body {
 .portrait { display: none; }
 
 @media (orientation: portrait) {
+  .scene { display: none; }
+  .portrait { --u: min(2.35vw, 1.77vh); }
   .portrait {
     position: fixed;
     inset: 0;
