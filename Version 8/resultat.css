@@ -1,0 +1,31 @@
+*{box-sizing:border-box;margin:0}
+body{height:100vh;height:100dvh;background:#35bdec url(decor-profil.png) center/cover no-repeat;font-family:"Trebuchet MS",Arial,sans-serif;color:#452709}
+main{--u:min(1vh, .80vw);--u:min(1dvh,.80vw);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--u)}
+h1,button{position:relative;color:#452107;background:repeating-linear-gradient(177deg,transparent 0 9px,#a6541917 10px 12px),linear-gradient(#ffde88,#e39842);border:.42em solid #ffdf8c;outline:.48em solid #60310e;box-shadow:inset 0 -.7em #b86728,0 1em #69350e,0 1.6em 1em #47230355;border-radius:2.6em;display:grid;place-items:center;font-size:inherit}
+h1{width:51em;height:26em;z-index:1;color:#fff7cc;text-shadow:0 .55em #71380b}
+h1::before,button::before{content:"";position:absolute;inset:48% auto auto 4%;width:1.3em;height:1.3em;background:#814517;border-radius:50%;box-shadow:inset 0 .3em #4d280e}
+h1:after{content:"";position:absolute;right:4%;width:1.3em;height:1.3em;background:#814517;border-radius:50%}
+button{height:11em;min-height:44px;width:39em;margin-top:2.6em;text-decoration:none;touch-action:manipulation}
+button span{font-size:5.2em;font-weight:bold}button:after{content:"";position:absolute;right:8%;width:1.65em;height:1.65em;border:solid currentColor;border-width:.7em .7em 0 0;transform:rotate(45deg)}
+button:focus-visible{outline: .7em solid white}button:hover{filter:brightness(1.08)}button:active{transform:translateY(.5em)}
+.portrait,canvas{display:none}
+@media(orientation:portrait){
+ main{display:none}
+ .portrait{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:3vw;background:#064685db;color:white;text-align:center;font-size:5vw}
+ .tel{width:28vw}.titre-portrait{font-size:8vw;font-weight:bold}
+}
+@media(prefers-reduced-motion:no-preference){.tel-corps{transform-origin:60px 60px;animation:rotation 2.6s infinite}@keyframes rotation{0%,25%{transform:rotate(0)}70%,100%{transform:rotate(90deg)}}}
+h1{align-content:center;line-height:1;padding-bottom:1em}
+h1 span{font-size:8em;letter-spacing:-.035em;-webkit-text-stroke:.065em #6b320e;paint-order:stroke fill}
+h1 small{font-size:4em;color:#69320c;text-shadow:none;display:flex;align-items:center;gap:.4em}
+h1 small:before,h1 small:after{content:"";height:.09em;width:1.7em;background:#9e561e;border-radius:50%}
+article{width:105em;margin-top:-2em;padding:4em 3em 2.4em;border:1em solid #87441a;border-radius:4em;background:linear-gradient(#fff9e0,#ffe6ac);outline:.5em solid #542b10;box-shadow:inset 0 0 0 .55em #ffc15e,0 1em #61300f,0 2em 3em #25150666;text-align:center}
+h2{font-size:6em;line-height:1.15;color:#07665e}
+dl{display:grid;grid-template-columns:repeat(3,1fr);margin:1.7em 0;border:.45em solid #c17b32;border-radius:2.3em;background:#fff9de;padding:1.4em 0;font-weight:bold}
+dl div+div{border-left:.35em solid #e2b371}
+dt{font-size:4.3em;color:#9d3f1b}
+dd{font-size:6em;color:#08608a;line-height:1.15}
+p{font-size:4em;line-height:1.18}
+strong{color:#006954}
+button{cursor:pointer;font-family:inherit;padding:0}
+@media (max-height:330px) and (orientation:landscape){h1{height:23em}article{padding-bottom:1.6em}}
