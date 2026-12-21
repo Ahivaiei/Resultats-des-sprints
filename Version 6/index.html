@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PK ZERO — Choix du transport</title>
+<link rel="stylesheet" href="transport.css">
+<script src="lib/phaser.min.js"></script>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="vitre" x2="0" y2="1"><stop stop-color="#ecffff"/><stop offset="1" stop-color="#4ec4ef"/></linearGradient>
+ <linearGradient id="rouge" x2="0" y2="1"><stop stop-color="#ff8063"/><stop offset=".6" stop-color="#ff4936"/><stop offset="1" stop-color="#be2438"/></linearGradient>
+ <g id="roue"><circle r="13" fill="#293148"/><circle r="7" fill="#e4f5fa"/><circle r="2" fill="#62758b" stroke="none"/></g>
+ <g id="pneu"><circle r="23" fill="#fffcdf"/><path d="M-22 0H22M0-22V22M-16-16L16 16M16-16L-16 16" stroke="#adc4bc" stroke-width="1.5"/><circle r="23" fill="none" stroke-width="5"/></g>
+</defs>
+</svg>
+<main>
+<h1>Choix du transport</h1>
+<section aria-label="Moyens de transport">
+<button><svg viewBox="0 0 160 100">
+<path fill="url(#rouge)" d="M9 75V59Q9 46 38 43L55 21Q61 13 80 13H99Q116 13 127 42L143 49Q150 52 150 75Q84 83 9 75Z"/>
+<path fill="url(#vitre)" d="M50 42L64 24Q68 21 83 21V42ZM91 21H101Q111 21 119 42H91Z"/>
+<path d="M91 51h10M16 66h126" stroke="#942633"/><rect x="10" y="52" width="17" height="10" rx="5" fill="#fff591"/>
+<use href="#roue" x="41" y="76"/><use href="#roue" x="121" y="76"/>
+</svg>Voiture</button>
+<button><svg viewBox="0 0 160 100">
+<rect x="46" y="7" width="68" height="12" rx="5" fill="#fff1ad"/>
+<rect x="10" y="14" width="140" height="65" rx="11" fill="#ffbd21"/>
+<path d="M12 60H148" stroke="#f36a21" stroke-width="6"/>
+<rect x="10" y="24" width="130" height="27" rx="4" fill="url(#vitre)"/>
+<path d="M39 24V76M63 24V76M88 24V51M114 24V51M51 25V74"/>
+<path d="M12 66h8" stroke="#ffffcd" stroke-width="6"/>
+<use href="#roue" x="28" y="77"/><use href="#roue" x="124" y="77"/>
+</svg>Bus</button>
+<button><svg viewBox="0 0 160 100">
+<use href="#pneu" x="34" y="64"/><use href="#pneu" x="126" y="64"/>
+<path d="M113 18L78 65H34L56 29H111L126 64M78 65L51 15" fill="none" stroke-width="8"/>
+<path d="M110 29L78 65H34L56 29H110M78 65L51 15" fill="none" stroke="#1ac6c6" stroke-width="4"/>
+<path d="M107 21L115 10H101M41 14H61M78 66L86 76H93" fill="none" stroke-width="5"/>
+<circle cx="78" cy="65" r="7" fill="#ffc532"/>
+</svg>Vélo</button>
+<button><svg viewBox="0 0 160 100">
+<use href="#roue" x="34" y="76"/><use href="#roue" x="124" y="76"/>
+<path fill="#ffba1d" d="M9 69Q15 42 51 43L64 65H88Q108 46 95 24L109 21L124 56Q145 56 147 71Q122 57 104 77H58Q52 60 9 69Z"/>
+<path d="M23 42Q23 35 30 35H59Q68 35 65 45H23Z" fill="#664336"/>
+<path d="M99 24L81 17H74M96 20L88 7" fill="none" stroke-width="5"/>
+<ellipse cx="88" cy="8" rx="7" ry="5" fill="url(#vitre)"/>
+<path d="M97 18L116 13V30L97 27Z" fill="#fff6a1"/><path d="M28 54h14"/>
+</svg>Scooter</button>
+<button><svg viewBox="0 0 160 100">
+<path d="M75 53L66 73L48 84L53 90L76 80L87 61" fill="#2367aa"/>
+<path d="M74 51L94 66L101 87H91L84 73L68 63Z" fill="#3aaff9"/>
+<path d="M48 83L43 89L52 95H64L54 85ZM91 85V93H112Q113 87 101 85Z" fill="#f45336"/>
+<path d="M70 32L53 47L50 60Q51 66 58 62L62 51L74 42" fill="#c47848"/>
+<path d="M79 28Q67 27 63 59L86 62L91 36Z" fill="#ffbf20"/>
+<rect x="59" y="29" width="12" height="24" rx="6" fill="#0fafac" transform="rotate(15 65 41)"/>
+<path d="M86 37L96 47L109 39Q117 39 113 47L97 57Q91 58 81 45" fill="#e5985e"/>
+<circle cx="88" cy="19" r="12" fill="#e5985e"/><path d="M75 24Q65 1 92 5L106 13L83 16L81 23Z" fill="#ee503a"/>
+<circle cx="94" cy="20" r="1.8" stroke="none"/>
+</svg>Marche</button>
+<button><svg viewBox="0 0 160 100">
+<rect x="30" y="63" width="20" height="28" rx="6"/><rect x="110" y="63" width="20" height="28" rx="6"/>
+<path fill="url(#rouge)" d="M29 45L42 18Q46 10 80 10T118 18L131 45Q143 49 137 79Q80 85 23 79Q17 50 29 45Z"/>
+<path fill="url(#vitre)" d="M38 44L50 21Q80 15 110 21L122 44Z"/>
+<g fill="#ae613c"><circle cx="64" cy="32" r="8"/><circle cx="96" cy="32" r="8"/></g>
+<path d="M51 44Q64 33 77 44M83 44Q96 33 109 44" fill="#14bab0"/>
+<path d="M32 45L19 37H12M128 45L141 37H148" stroke-width="8"/>
+<g fill="#fff8a6"><circle cx="42" cy="60" r="9"/><circle cx="118" cy="60" r="9"/></g>
+<path d="M65 61Q80 75 95 61Z" fill="#fff"/>
+</svg>Covoiturage</button>
+</section>
+</main>
+<div class="portrait">
+    <svg class="tel" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M12.4 32.5 A55 55 0 0 1 87.5 12.4" fill="none" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="97.9,18.4 83.5,19.3 91.5,5.5" fill="#fff8e7"/>
+      <g class="tel-corps">
+        <rect x="39" y="19" width="42" height="82" rx="8" fill="#fff6dc" stroke="#4a2a0e" stroke-width="5"/>
+        <rect x="46" y="31" width="28" height="52" rx="2" fill="#2a9fd8"/>
+        <circle cx="60" cy="92" r="3.5" fill="#4a2a0e"/>
+      </g>
+    </svg>
+    <p class="titre-portrait">Tourne ton téléphone.</p>
+    <p class="suite">Le jeu se joue en mode paysage.</p>
+  </div><script>
+// Phaser garde le choix en mémoire tant que cet écran reste ouvert.
+new Phaser.Game({
+  type: Phaser.HEADLESS, audio: {noAudio:true}, banner:false,
+  scene: {create() {
+    const boutons = document.querySelectorAll('button');
+    for (const bouton of boutons) {
+      bouton.querySelector('svg').setAttribute('aria-hidden','true');
+      bouton.setAttribute('aria-pressed','false');
+      bouton.onclick = () => {
+        this.registry.set('transport', bouton.textContent.trim());
+        for (const autre of boutons) autre.setAttribute('aria-pressed', autre === bouton);
+      };
+    }
+  }}
+});
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+*{box-sizing:border-box;margin:0}
+body{background:#149cdb url(decor-accueil.png) center/100% 100% no-repeat;height:100vh;height:100dvh;font:900 1rem "Trebuchet MS",sans-serif;overflow:hidden}
+main{height:100%;display:grid;grid-template-rows:18% 76%;justify-items:center}
+h1{align-self:center;color:#fff8d7;font-size:min(6vw,8vh);letter-spacing:-.035em;-webkit-text-stroke:.09em #482309;paint-order:stroke fill;text-shadow:0 .09em #482309}
+section{width:max(72%,min(91vw,125vh));display:grid;grid-template:repeat(2,1fr)/repeat(3,1fr);gap:1.6vh;padding:1.8vh;background:linear-gradient(#935329,#5e3016);border-radius:4vh;border:.55vh solid #50260d;box-shadow:inset 0 0 0 .4vh #ffc762,0 .9vh #3e200e,0 1.6vh 2vh #46200077}
+button{min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8vh;border:.48vh solid #613313;border-radius:2.5vh;background:repeating-linear-gradient(177deg,#fff2 0 .25vh,transparent .25vh 3vh),linear-gradient(#ffe9a8,#ffc369);box-shadow:inset 0 0 0 .55vh #fff0b2,inset 0 -1.2vh #ce7936,0 .42vh #391a0b;color:#492505;font:inherit;font-size:min(3vw,4.4vh);cursor:pointer;touch-action:manipulation}
+button svg{width:92%;height:64%;fill:#293148;stroke:#292237;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 .5vh 0 #9e551c55)}
+button[aria-pressed=true]{background:linear-gradient(#eeffac,#a4e964);box-shadow:inset 0 0 0 .7vh #fff,0 0 0 .55vh #218034}
+button[aria-pressed=true]:after{content:"✓";position:absolute;right:4%;top:5%;color:white;background:#127338;width:1.45em;line-height:1.45;border-radius:50%;border:.3vh solid white}
+button:focus-visible{outline:.6vh solid white}
+button:active{transform:translateY(.45vh)}
+@media(hover:hover){button:hover{filter:brightness(1.07)}}
+.portrait,canvas{display:none}
+@media(orientation:portrait){
+ main{display:none}
+ body{background-size:cover}
+ .portrait{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:3vw;background:#064685dc;color:white;text-align:center;font-size:5vw}
+ .tel{width:28vw}
+ .titre-portrait{font-size:8vw;color:#fff8dc}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tel-corps{transform-origin:60px 60px;animation:tourne 2.6s infinite}
+ @keyframes tourne{0%,25%{transform:rotate(0)}70%,100%{transform:rotate(90deg)}}
+}

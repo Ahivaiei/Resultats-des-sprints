@@ -1,0 +1,41 @@
+/* ============================================================
+   PK ZERO — Choix du transport
+   ÉTAPE 1 : le fond seulement. Le même décor que les écrans
+   précédents. Rien n'est posé dessus pour l'instant.
+   ============================================================ */
+
+/* ---------- RÈGLES GÉNÉRALES ---------- */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+:root {
+  --u: min(1vw, 2vh);   /* unité de mesure utilisée partout : 1 % de la largeur de la scène */
+}
+
+/* Sur un téléphone, la barre du navigateur peut cacher une partie de l'écran.
+   « dvh » est la hauteur réellement visible : la scène tient alors toute entière à l'écran. */
+@supports (height: 100dvh) {
+  :root { --u: min(1vw, 2dvh); }
+}
+
+body {
+  overflow: hidden;                              /* rien ne dépasse de l'écran */
+  user-select: none;                             /* le texte ne peut pas être sélectionné */
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;                   /* pas de menu sur un appui long (téléphone) */
+  -webkit-tap-highlight-color: transparent;      /* pas de flash gris quand on touche (téléphone) */
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
+  background: #2b86df;                           /* bleu du ciel, visible le temps que l'image se charge */
+}
+
+/* ---------- LE DÉCOR (l'image, qui remplit l'écran) ---------- */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: url("decor-profil.png") center / cover no-repeat;
+}
