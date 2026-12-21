@@ -69,6 +69,7 @@
 <path d="M65 61Q80 75 95 61Z" fill="#fff"/>
 </svg>Covoiturage</button>
 </section>
+<button id="continuer" disabled aria-live="polite">Continuer</button>
 </main>
 <div class="portrait">
     <svg class="tel" viewBox="0 0 120 120" aria-hidden="true">
@@ -87,12 +88,21 @@
 new Phaser.Game({
   type: Phaser.HEADLESS, audio: {noAudio:true}, banner:false,
   scene: {create() {
-    const boutons = document.querySelectorAll('button');
+    const boutons = document.querySelectorAll('section button');
+    const continuer = document.getElementById('continuer');
+    continuer.onclick = () => {
+      this.registry.set('transportValide', this.registry.get('transport'));
+      continuer.textContent = 'Choix validé ✓';
+      continuer.disabled = true;
+    };
     for (const bouton of boutons) {
       bouton.querySelector('svg').setAttribute('aria-hidden','true');
       bouton.setAttribute('aria-pressed','false');
       bouton.onclick = () => {
         this.registry.set('transport', bouton.textContent.trim());
+        this.registry.remove('transportValide');
+        continuer.textContent = 'Continuer';
+        continuer.disabled = false;
         for (const autre of boutons) autre.setAttribute('aria-pressed', autre === bouton);
       };
     }
