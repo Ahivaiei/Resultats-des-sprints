@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PK ZERO — Accueil</title>
+  <style>
+    /* ============================================================
+       PK ZERO — Écran d'accueil
+       Le fichier est découpé en 4 parties :
+       1. Règles générales
+       2. Le décor   (ton image, qui remplit l'écran)
+       3. Les boutons « Jouer » et « Tutoriel »
+       4. Le bouton réglages (rouage en haut à droite)
+       ============================================================ */
+
+    /* ---------- 1. RÈGLES GÉNÉRALES ---------- */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    :root {
+      --u: max(1vw, 1.7768vh);   /* unité de mesure utilisée partout : 1 % de la largeur de la scène */
+    }
+
+    /* Sur un téléphone, la barre du navigateur peut cacher une partie de l'écran.
+       « dvh » est la hauteur réellement visible : la scène tient alors toute entière à l'écran. */
+    @supports (height: 100dvh) {
+      :root { --u: max(1vw, 1.7768dvh); }
+    }
+
+    body {
+      overflow: hidden;                              /* rien ne dépasse de l'écran */
+      user-select: none;                             /* le texte ne peut pas être sélectionné */
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;                   /* pas de menu sur un appui long (téléphone) */
+      -webkit-tap-highlight-color: transparent;      /* pas de flash gris quand on touche (téléphone) */
+      font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
+      background: #2b86df;                           /* bleu du ciel, visible le temps que l'image se charge */
+    }
+
+    /* ---------- 2. LE DÉCOR ---------- */
+
+    /* La scène a exactement le format de l'image (1672 x 941) et recouvre tout l'écran.
+       Si l'écran n'a pas le même format, les bords de l'image sont légèrement rognés. */
+    .scene {
+      position: fixed;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);   /* centrée sur l'écran */
+      width: max(100vw, 177.68vh);
+      height: max(100vh, 56.28vw);
+      background: url("decor-accueil.png") center / 100% 100% no-repeat;
+    }
+    @supports (height: 100dvh) {
+      .scene {
+        width: max(100vw, 177.68dvh);
+        height: max(100dvh, 56.28vw);
+      }
+    }
+
+    /* ---------- 3. LES BOUTONS ---------- */
+
+    .boutons {
+      position: absolute;
+      left: 50%;
+      top: 59.5%;                           /* juste sous la pancarte du titre */
+      transform: translateX(-50%);
+      display: flex;
+      gap: calc(var(--u) * 3);
+    }
+
+    /* Aspect « planche en bois » */
+    .planche {
+      display: inline-block;
+      background:
+        repeating-linear-gradient(178deg, rgba(255,255,255,0) 0 14px, rgba(90,45,10,.10) 14px 17px), /* veinures du bois */
+        linear-gradient(#e6b671, #cf9349 55%, #bb7c36);
+      border: .12em solid #f3dcae;                 /* bord clair */
+      outline: .05em solid #4a2a0e;                /* trait foncé autour */
+      box-shadow: inset 0 0 0 .05em #4a2a0e,       /* trait foncé à l'intérieur */
+                  inset 0 .1em 0 rgba(255,255,255,.3),
+                  0 .22em 0 #4a2a0e,                /* épaisseur de la planche */
+                  0 .4em .6em rgba(0,0,0,.35);     /* ombre portée */
+      border-radius: .45em .75em .5em .8em / .8em .5em .7em .45em; /* bords irréguliers, comme du bois coupé */
+    }
+
+    .bouton {
+      position: relative;
+      padding: .05em .7em .08em;
+      font-family: inherit;
+      font-size: calc(var(--u) * 4.4);
+      font-weight: 700;
+      line-height: 1;
+      color: #2a1506;
+      cursor: pointer;
+      touch-action: manipulation;      /* le toucher réagit tout de suite, sans délai */
+      transition: transform .15s, filter .15s;
+    }
+    @media (hover: hover) {
+      .bouton:hover { filter: brightness(1.08); transform: translateY(-.1em); } /* s'éclaircit et se soulève (souris uniquement : pas de survol au doigt) */
+    }
+    .bouton:active {                                                                                 /* s'enfonce quand on clique */
+      transform: translateY(.15em);
+      box-shadow: inset 0 0 0 .05em #4a2a0e, inset 0 .1em 0 rgba(255,255,255,.3), 0 .07em 0 #4a2a0e, 0 .15em .3em rgba(0,0,0,.3);
+    }
+    .bouton:focus-visible { outline: .1em dashed #ffffff; outline-offset: .2em; }
+
+    /* la petite déco (feuilles + fleur) dans le coin des boutons */
+    .deco { position: absolute; width: 1.4em; height: 1.4em; pointer-events: none; }
+    .bouquet-gauche { left: -.5em; bottom: -.7em; }
+    .bouquet-droite { right: -.5em; bottom: -.7em; transform: scaleX(-1); }
+
+    /* ---------- 4. LE BOUTON RÉGLAGES ---------- */
+
+    .reglages {
+      position: fixed;                                              /* fixé au coin de l'écran : reste visible même si l'image est rognée sur les côtés */
+      top: calc(var(--u) * 2.5); right: calc(var(--u) * 2.5);
+      width: calc(var(--u) * 8); height: calc(var(--u) * 8);
+      display: flex; align-items: center; justify-content: center;   /* le rouage est centré dans le cercle */
+      border: calc(var(--u) * .22) solid #f3dcae;
+      border-radius: 50%;                                            /* rond */
+      background: linear-gradient(#e6b671, #bb7c36);
+      box-shadow: inset 0 0 0 calc(var(--u) * .14) #4a2a0e, 0 0 0 calc(var(--u) * .14) #4a2a0e, 0 calc(var(--u) * .35) calc(var(--u) * .5) rgba(0,0,0,.35);
+      cursor: pointer;
+      touch-action: manipulation;                       /* le toucher réagit tout de suite */
+      transition: transform .3s;
+    }
+    .reglages svg { width: 62%; height: 62%; }
+    @media (hover: hover) {
+      .reglages:hover { transform: rotate(45deg); }     /* le rouage tourne au survol (souris uniquement) */
+    }
+
+    /* ---------- 5. LE MESSAGE « TOURNE TON TÉLÉPHONE » ---------- */
+
+    /* Invisible en paysage. Dès que l'écran est plus haut que large (portrait),
+       il recouvre tout l'écran pour demander de tourner l'appareil. */
+    .portrait { display: none; }
+
+    @media (orientation: portrait) {
+      .scene, .reglages { display: none; }
+      .portrait { --u: min(2.5vw, 1.7768vh); }
+      .portrait {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--u) * 1.4);
+        padding: calc(var(--u) * 3);
+        text-align: center;
+        background:
+          linear-gradient(rgba(16, 70, 140, .72), rgba(16, 70, 140, .72)),   /* voile bleu : le texte reste lisible */
+          url("decor-accueil.png") center / cover no-repeat #2b86df;
+      }
+      .portrait .tel { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
+      .portrait .titre-portrait {
+        font-size: calc(var(--u) * 3.2);
+        font-weight: 700;
+        line-height: 1.15;
+        color: #fff8e7;
+        --trait: calc(var(--u) * 0.1);
+        text-shadow:
+          calc(var(--trait) * -1) calc(var(--trait) * -1) 0 #4a2a0e,
+          0 calc(var(--trait) * -1) 0 #4a2a0e,
+          var(--trait) calc(var(--trait) * -1) 0 #4a2a0e,
+          calc(var(--trait) * -1) 0 0 #4a2a0e,
+          var(--trait) 0 0 #4a2a0e,
+          calc(var(--trait) * -1) var(--trait) 0 #4a2a0e,
+          0 var(--trait) 0 #4a2a0e,
+          var(--trait) var(--trait) 0 #4a2a0e;
+      }
+      .portrait .suite {
+        font-size: calc(var(--u) * 1.7);
+        font-weight: 700;
+        color: #fff8e7;
+        text-shadow: 0 calc(var(--u) * 0.12) calc(var(--u) * 0.3) rgba(0,0,0,.5);
+      }
+    }
+
+    /* Le téléphone du dessin se tourne tout seul, pour montrer le geste à faire */
+    .tel-corps { transform-origin: 60px 60px; animation: tourne 2.6s ease-in-out infinite; }
+    @keyframes tourne {
+      0%, 30%   { transform: rotate(0deg); }
+      65%, 100% { transform: rotate(90deg); }
+    }
+
+    /* Si l'utilisateur a demandé à son appareil de réduire les animations */
+    @media (prefers-reduced-motion: reduce) {
+      .tel-corps { animation: none; }
+      .bouton, .reglages { transition: none; }
+    }
+  </style>
+</head>
+<body data-page="index">
+
+  <!-- ============================================================
+       DESSINS RÉUTILISÉS (invisibles ici, affichés dans les boutons)
+       ============================================================ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+
+      <!-- Une fleur d'hibiscus -->
+      <g id="hibiscus">
+        <g fill="#e8323e" stroke="#9e1521" stroke-width="2.5" stroke-linejoin="round">
+          <ellipse cx="0" cy="-21" rx="15" ry="22"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(288)"/>
+        </g>
+        <circle r="7" fill="#8c1020"/>
+        <path d="M0 0 L16 -16" stroke="#f7d94c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <circle cx="19" cy="-19" r="4.5" fill="#f7d94c"/>
+      </g>
+
+      <!-- Un bouquet : deux feuilles + une fleur, dans le coin des boutons -->
+      <g id="bouquet">
+        <path d="M54 64 C40 30 12 12 0 16 C4 42 28 64 54 64 Z" fill="#2f8f4a" stroke="#1d6b3a" stroke-width="2"/>
+        <path d="M58 62 C62 26 86 4 108 4 C106 30 86 54 58 62 Z" fill="#4fae5c" stroke="#2f8f4a" stroke-width="2"/>
+        <use href="#hibiscus" x="58" y="64"/>
+      </g>
+
+    </defs>
+  </svg>
+
+
+  <!-- ============================================================
+       LA SCÈNE : le décor + les boutons posés dessus
+       ============================================================ -->
+  <div class="scene">
+
+    <!-- Les deux boutons -->
+    <div class="boutons">
+      <button type="button" class="planche bouton" id="jouer">
+        <svg class="deco bouquet-gauche" viewBox="0 0 110 110" aria-hidden="true"><use href="#bouquet"/></svg>
+        Jouer
+      </button>
+      <button type="button" class="planche bouton">
+        Tutoriel
+        <svg class="deco bouquet-droite" viewBox="0 0 110 110" aria-hidden="true"><use href="#bouquet"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Le bouton réglages (rouage), fixé au coin de l'écran -->
+  <button type="button" class="reglages" aria-label="Réglages">
+    <svg viewBox="-44 -44 88 88" aria-hidden="true">
+      <path d="M-7.9 -25.8 L-7.6 -39.3 A40 40 0 0 1 7.6 -39.3 L7.9 -25.8 A27 27 0 0 1 12.7 -23.8 L22.4 -33.2 A40 40 0 0 1 33.2 -22.4 L23.8 -12.7 A27 27 0 0 1 25.8 -7.9 L39.3 -7.6 A40 40 0 0 1 39.3 7.6 L25.8 7.9 A27 27 0 0 1 23.8 12.7 L33.2 22.4 A40 40 0 0 1 22.4 33.2 L12.7 23.8 A27 27 0 0 1 7.9 25.8 L7.6 39.3 A40 40 0 0 1 -7.6 39.3 L-7.9 25.8 A27 27 0 0 1 -12.7 23.8 L-22.4 33.2 A40 40 0 0 1 -33.2 22.4 L-23.8 12.7 A27 27 0 0 1 -25.8 7.9 L-39.3 7.6 A40 40 0 0 1 -39.3 -7.6 L-25.8 -7.9 A27 27 0 0 1 -23.8 -12.7 L-33.2 -22.4 A40 40 0 0 1 -22.4 -33.2 L-12.7 -23.8 A27 27 0 0 1 -7.9 -25.8 Z" fill="#f6f6f6" stroke="#444444" stroke-width="4" stroke-linejoin="round"/>
+      <circle r="9" fill="#c98a45" stroke="#444444" stroke-width="4"/>
+    </svg>
+  </button>
+
+  <div class="portrait">
+    <svg class="tel" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M12.4 32.5 A55 55 0 0 1 87.5 12.4" fill="none" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="97.9,18.4 83.5,19.3 91.5,5.5" fill="#fff8e7"/>
+      <g class="tel-corps">
+        <rect x="39" y="19" width="42" height="82" rx="8" fill="#fff6dc" stroke="#4a2a0e" stroke-width="5"/>
+        <rect x="46" y="31" width="28" height="52" rx="2" fill="#2a9fd8"/>
+        <circle cx="60" cy="92" r="3.5" fill="#4a2a0e"/>
+      </g>
+    </svg>
+    <p class="titre-portrait">Tourne ton téléphone.</p>
+    <p class="suite">Le jeu se joue en mode paysage.</p>
+  </div>
+<script src="navigation.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PK ZERO — Choisis ton profil</title>
+  <link rel="stylesheet" href="profil.css">
+</head>
+<body data-page="profil">
+
+  <!-- ============================================================
+       DESSINS RÉUTILISÉS (invisibles ici, affichés dans les cartes)
+       ============================================================ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+
+      <!-- Une fleur d'hibiscus (la même que sur l'accueil) -->
+      <g id="hibiscus">
+        <g fill="#e8323e" stroke="#9e1521" stroke-width="2.5" stroke-linejoin="round">
+          <ellipse cx="0" cy="-21" rx="15" ry="22"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-21" rx="15" ry="22" transform="rotate(288)"/>
+        </g>
+        <circle r="7" fill="#8c1020"/>
+        <path d="M0 0 L16 -16" stroke="#f7d94c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <circle cx="19" cy="-19" r="4.5" fill="#f7d94c"/>
+      </g>
+
+      <!-- Un bouquet : deux feuilles + une fleur, dans le coin du bouton (le même que sur l'accueil) -->
+      <g id="bouquet">
+        <path d="M54 64 C40 30 12 12 0 16 C4 42 28 64 54 64 Z" fill="#2f8f4a" stroke="#1d6b3a" stroke-width="2"/>
+        <path d="M58 62 C62 26 86 4 108 4 C106 30 86 54 58 62 Z" fill="#4fae5c" stroke="#2f8f4a" stroke-width="2"/>
+        <use href="#hibiscus" x="58" y="64"/>
+      </g>
+
+      <!-- Étudiant : un sac à dos avec des livres -->
+      <g id="etudiant">
+        <circle cx="50" cy="50" r="46" fill="#fff6dc" stroke="#4a2a0e" stroke-width="3"/>
+        <rect x="27" y="24" width="12" height="24" rx="1.5" fill="#4fae5c" stroke="#4a2a0e" stroke-width="2.5"/>
+        <rect x="42" y="18" width="12" height="30" rx="1.5" fill="#f7d94c" stroke="#4a2a0e" stroke-width="2.5"/>
+        <path d="M25 47 Q25 35 37 35 L63 35 Q75 35 75 47 L75 68 Q75 79 64 79 L36 79 Q25 79 25 68 Z" fill="#2a9fd8" stroke="#4a2a0e" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="34" y="55" width="32" height="17" rx="5" fill="#5cb8ea" stroke="#4a2a0e" stroke-width="2.5"/>
+        <rect x="46" y="61" width="8" height="5" rx="1.5" fill="#f7d94c" stroke="#4a2a0e" stroke-width="2"/>
+      </g>
+
+      <!-- Salarié : une mallette -->
+      <g id="salarie">
+        <circle cx="50" cy="50" r="46" fill="#fff6dc" stroke="#4a2a0e" stroke-width="3"/>
+        <path d="M37 36 L37 29 Q37 23 43 23 L57 23 Q63 23 63 29 L63 36" fill="none" stroke="#4a2a0e" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="17" y="36" width="66" height="42" rx="7" fill="#c98a45" stroke="#4a2a0e" stroke-width="3"/>
+        <path d="M18.5 53 L81.5 53 L81.5 61 L18.5 61 Z" fill="#a5682a"/>
+        <rect x="44" y="49" width="12" height="15" rx="2.5" fill="#f7d94c" stroke="#4a2a0e" stroke-width="2.5"/>
+      </g>
+
+      <!-- Habitant de Moorea : une île avec un bateau -->
+      <g id="moorea">
+        <circle cx="50" cy="50" r="46" fill="#fff6dc" stroke="#4a2a0e" stroke-width="3"/>
+        <path d="M16 66 Q22 61 28 66 T40 66 T52 66 T64 66 T76 66 T84 66 L84 78 Q84 84 78 84 L22 84 Q16 84 16 78 Z" fill="#2a9fd8" stroke="#4a2a0e" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M16 65 Q34 44 58 63 L58 65 Z" fill="#4fae5c" stroke="#4a2a0e" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M33 63 Q35 50 40 37 L45 39 Q41 51 40 63 Z" fill="#a5682a" stroke="#4a2a0e" stroke-width="2.5" stroke-linejoin="round"/>
+        <g fill="#2f8f4a" stroke="#4a2a0e" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M42 37 Q31 24 17 28 Q27 36 42 37 Z"/>
+          <path d="M42 37 Q39 20 27 14 Q29 28 42 37 Z"/>
+          <path d="M43 37 Q47 20 61 17 Q56 31 43 37 Z"/>
+          <path d="M43 37 Q56 28 68 33 Q57 40 43 37 Z"/>
+        </g>
+        <circle cx="43" cy="39" r="2.6" fill="#6b3f14"/>
+        <path d="M68 70 L68 48" stroke="#4a2a0e" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M70 50 L82 67 L70 67 Z" fill="#ffffff" stroke="#4a2a0e" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M48 71 L86 71 L79 82 L55 82 Z" fill="#c98a45" stroke="#4a2a0e" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+
+    </defs>
+  </svg>
+
+
+  <!-- ============================================================
+       LA SCÈNE : le décor + le titre, les cartes et le bouton posés dessus
+       ============================================================ -->
+  <div class="scene">
+
+    <h1 class="titre">Choisis ton profil</h1>
+
+    <!-- Les trois cartes. Toucher une carte revient à cocher la case invisible placée juste avant elle. -->
+    <div class="profils">
+      <input type="radio" name="profil" id="profil-etudiant" class="choix" value="etudiant">
+      <label class="planche carte" for="profil-etudiant">
+        <svg class="icone" viewBox="0 0 100 100" aria-hidden="true"><use href="#etudiant"/></svg>
+        <span class="nom">Étudiant</span>
+        <svg class="coche" viewBox="-46 -46 92 92" aria-hidden="true"><use href="#hibiscus"/></svg>
+      </label>
+
+      <input type="radio" name="profil" id="profil-salarie" class="choix" value="salarie">
+      <label class="planche carte" for="profil-salarie">
+        <svg class="icone" viewBox="0 0 100 100" aria-hidden="true"><use href="#salarie"/></svg>
+        <span class="nom">Salarié</span>
+        <svg class="coche" viewBox="-46 -46 92 92" aria-hidden="true"><use href="#hibiscus"/></svg>
+      </label>
+
+      <input type="radio" name="profil" id="profil-moorea" class="choix" value="habitant-de-moorea">
+      <label class="planche carte" for="profil-moorea">
+        <svg class="icone" viewBox="0 0 100 100" aria-hidden="true"><use href="#moorea"/></svg>
+        <span class="nom">Habitant de<br>Moorea</span>
+        <svg class="coche" viewBox="-46 -46 92 92" aria-hidden="true"><use href="#hibiscus"/></svg>
+      </label>
+    </div>
+
+    <!-- Le bouton « Continuer » : il ne mène encore nulle part -->
+    <div class="bas">
+      <button type="button" class="planche bouton">
+        <svg class="deco bouquet-gauche" viewBox="0 0 110 110" aria-hidden="true"><use href="#bouquet"/></svg>
+        Continuer
+        <svg class="deco bouquet-droite" viewBox="0 0 110 110" aria-hidden="true"><use href="#bouquet"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Le message « tourne ton téléphone » : invisible tant que l'écran est en paysage -->
+  <div class="portrait">
+    <svg class="tel" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M12.4 32.5 A55 55 0 0 1 87.5 12.4" fill="none" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="97.9,18.4 83.5,19.3 91.5,5.5" fill="#fff8e7"/>
+      <g class="tel-corps">
+        <rect x="39" y="19" width="42" height="82" rx="8" fill="#fff6dc" stroke="#4a2a0e" stroke-width="5"/>
+        <rect x="46" y="31" width="28" height="52" rx="2" fill="#2a9fd8"/>
+        <circle cx="60" cy="92" r="3.5" fill="#4a2a0e"/>
+      </g>
+    </svg>
+    <p class="titre-portrait">Tourne ton téléphone.</p>
+    <p class="suite">Le jeu se joue en mode paysage.</p>
+  </div>
+
+<script src="navigation.js"></script>
+</body>
+</html>
