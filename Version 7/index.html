@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PK ZERO — Événement du lundi</title>
+<link rel="stylesheet" href="evenement.css">
+<script defer src="lib/phaser.min.js"></script>
+<script defer src="evenement.js"></script>
+</head>
+<body>
+<main>
+<h1><span>Événement</span></h1>
+<article>
+<h2>Lundi <span>— Objectif</span></h2>
+<p>Tu dois aller faire les courses avant <strong id="limite"></strong> !</p>
+<dl>
+<dt>Départ</dt><dd>Papeete</dd>
+<dt>Arrivée</dt><dd>Carrefour, Punaauia</dd>
+<dt>Temps disponible</dt><dd id="duree"></dd>
+</dl>
+<figure aria-label="Trajet schématique sur la côte ouest de Tahiti, de Papeete à Punaauia">
+<svg viewBox="0 0 580 154" aria-hidden="true">
+<defs>
+<pattern id="eau" width="43" height="21" patternUnits="userSpaceOnUse"><path d="M1 8q6 5 12 0q6 5 12 0" fill="none" stroke="#fff" opacity=".32" stroke-width="2"/></pattern>
+<path id="ile" d="M225 33Q250 8 283 15L312 21L329 17L344 29Q363 32 378 53L398 85L415 91Q439 76 465 93L489 111L500 134L470 139L438 131L418 119L403 103L384 106L365 128L320 139L282 133L251 119L228 102L211 77L216 54Z"/>
+<g id="pin" stroke="#632e22" stroke-width="2"><path d="M0 0Q-25-29 0-32Q25-29 0 0" fill="currentColor"/><circle cy="-19" r="5" fill="white" stroke="none"/></g>
+</defs>
+<rect width="580" height="154" fill="url(#eau)"/>
+<use href="#ile" fill="#96d754" stroke="#a0f9e9" stroke-width="17"/>
+<use href="#ile" fill="#94d250" stroke="#ffeda8" stroke-width="6"/>
+<path fill="#55ad4e" d="M242 67L275 30L292 47L323 27L347 55L366 53L392 96L358 93L331 121L284 111L246 88Z M425 104L452 93L484 126L450 120Z"/>
+<path fill="#348e52" d="M268 87L296 50L310 61L325 42L365 92L326 79L309 104Z"/>
+<path fill="#b6e86b" d="M268 87L296 50L288 79L310 61L325 42L319 70L309 104L304 76Z"/>
+<path d="M248 28Q202 45 229 97" fill="none" stroke="white" stroke-width="10"/>
+<path d="M248 28Q202 45 229 97" fill="none" stroke="#c44127" stroke-width="5" stroke-dasharray="8 4"/>
+<use href="#pin" x="248" y="31" color="#028d80" transform="translate(0 4)"/>
+<use href="#pin" x="229" y="100" color="#f54a32"/>
+<g font-family="Trebuchet MS,sans-serif" font-size="23" font-weight="bold" fill="#073e50" text-anchor="end">
+<text x="218" y="30">Papeete</text><text x="202" y="103">Punaauia</text>
+</g>
+</svg>
+</figure>
+</article>
+<a href="../Version%206/index.html"><span>Continuer</span></a>
+</main>
+<div class="portrait">
+    <svg class="tel" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M12.4 32.5 A55 55 0 0 1 87.5 12.4" fill="none" stroke="#fff8e7" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="97.9,18.4 83.5,19.3 91.5,5.5" fill="#fff8e7"/>
+      <g class="tel-corps">
+        <rect x="39" y="19" width="42" height="82" rx="8" fill="#fff6dc" stroke="#4a2a0e" stroke-width="5"/>
+        <rect x="46" y="31" width="28" height="52" rx="2" fill="#2a9fd8"/>
+        <circle cx="60" cy="92" r="3.5" fill="#4a2a0e"/>
+      </g>
+    </svg>
+    <p class="titre-portrait">Tourne ton téléphone.</p>
+    <p class="suite">Le jeu se joue en mode paysage.</p>
+  </div>
+</body></html>
